@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Sprint — From Insight to Launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080A;--sf:#111114;--sf2:#18181C;--sf3:#222228;--bd:#2A2A30;--bdh:#3A3A42;--tx:#EAEAEC;--tm:#8A8A94;--td:#4A4A54;--gr:#34D399;--am:#FBBF24;--rd:#F87171;--mo:'JetBrains Mono',monospace;--sn:'Outfit',sans-serif;--r:8px;--rl:14px;--t:0.2s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sn);background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(234,234,236,0.15)}
+.app{max-width:880px;margin:0 auto;padding:48px 24px 140px}
+.header{margin-bottom:56px;padding-bottom:32px;border-bottom:1px solid var(--bd)}
+.header-row{display:flex;justify-content:space-between;align-items:flex-start}
+.header-label{font-family:var(--mo);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--td);margin-bottom:10px}
+.header-title{font-size:36px;font-weight:800;letter-spacing:-0.03em;line-height:1.05}
+.header-sub{font-size:15px;color:var(--tm);margin-top:10px;max-width:480px;font-weight:300}
+.btn{font-family:var(--mo);font-size:11px;letter-spacing:0.05em;padding:10px 20px;border:1px solid var(--bd);background:transparent;color:var(--tm);border-radius:var(--r);cursor:pointer;transition:all var(--t);text-transform:uppercase}
+.btn:hover{border-color:var(--tm);color:var(--tx)}
+.btn-p{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:500}
+.btn-p:hover{opacity:0.85;color:var(--bg)}
+.btn-sm{padding:7px 14px;font-size:10px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:28px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:22px;cursor:pointer;transition:all var(--t);position:relative}
+.sc:hover{border-color:var(--bdh);transform:translateY(-1px)}
+.sc-ph{font-family:var(--mo);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--td);margin-bottom:10px}
+.sc-nm{font-size:17px;font-weight:600;margin-bottom:5px;letter-spacing:-0.01em}
+.sc-ds{font-size:13px;color:var(--tm);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:300}
+.sc-dt{font-family:var(--mo);font-size:10px;color:var(--td);margin-top:14px}
+.sc-del{position:absolute;top:10px;right:10px;width:26px;height:26px;border:none;background:transparent;color:var(--td);cursor:pointer;border-radius:var(--r);display:flex;align-items:center;justify-content:center;opacity:0;transition:all var(--t);font-size:15px}
+.sc:hover .sc-del{opacity:1}
+.sc-del:hover{color:var(--rd);background:rgba(248,113,113,0.1)}
+.nc{background:transparent;border:1px dashed var(--bd);border-radius:var(--rl);padding:22px;cursor:pointer;transition:all var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;gap:8px}
+.nc:hover{border-color:var(--tm)}
+.nc-i{font-size:22px;color:var(--td)}
+.nc-l{font-family:var(--mo);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--td)}
+.es{text-align:center;padding:80px 24px}
+.es-m{font-size:56px;font-weight:800;letter-spacing:-0.04em;color:var(--sf3);margin-bottom:20px}
+.es-t{font-size:20px;font-weight:600;margin-bottom:8px}
+.es-d{font-size:14px;color:var(--tm);max-width:380px;margin:0 auto 28px;font-weight:300}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.sb{font-family:var(--mo);font-size:11px;letter-spacing:0.04em;color:var(--td);cursor:pointer;border:none;background:none;padding:8px 0;transition:color var(--t);text-transform:uppercase}
+.sb:hover{color:var(--tx)}
+.pb{display:flex;gap:3px;margin-bottom:6px}
+.ps{flex:1;height:3px;background:var(--sf2);border-radius:2px;cursor:pointer;transition:background var(--t)}
+.ps.a{background:var(--tx)}.ps.c{background:var(--td)}.ps:hover{background:var(--tm)}
+.pl{display:flex;gap:3px;margin-bottom:44px}
+.pla{flex:1;font-family:var(--mo);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--td);padding-top:8px;cursor:pointer;transition:color var(--t)}
+.pla.a{color:var(--tx)}.pla:hover{color:var(--tm)}
+.ph{display:none}.ph.a{display:block;animation:fi 0.25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.phh{margin-bottom:36px}
+.phn{font-family:var(--mo);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--td);margin-bottom:6px}
+.pht{font-size:28px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+.phd{font-size:14px;color:var(--tm);max-width:580px;font-weight:300;line-height:1.6}
+.f{margin-bottom:28px}
+.fl{font-size:14px;font-weight:500;margin-bottom:3px}
+.fh{font-size:13px;color:var(--tm);margin-bottom:10px;line-height:1.5;font-weight:300}
+.fi{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;color:var(--tx);font-family:var(--sn);font-size:14px;line-height:1.6;transition:border-color var(--t);resize:vertical;font-weight:300}
+.fi:focus{outline:none;border-color:var(--td)}.fi::placeholder{color:var(--td)}
+textarea.fi{min-height:90px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.fr{grid-template-columns:1fr}.header-row{flex-direction:column;gap:14px}.header-title{font-size:28px}.pht{font-size:22px}.sh{flex-direction:column;gap:10px;align-items:flex-start}.pl{display:none}}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+@media(max-width:600px){.sg{grid-template-columns:1fr}}
+.skc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:18px}
+.skc-t{font-size:13px;font-weight:600;margin-bottom:3px}
+.skc-d{font-size:12px;color:var(--tm);margin-bottom:12px;line-height:1.5;font-weight:300}
+.so{display:flex;gap:5px}
+.sop{flex:1;padding:7px 4px;border:1px solid var(--bd);border-radius:var(--r);background:transparent;color:var(--td);font-family:var(--mo);font-size:10px;cursor:pointer;transition:all var(--t);text-align:center}
+.sop:hover{border-color:var(--tm);color:var(--tm)}
+.sop.s{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.vv{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:28px;margin-top:28px;text-align:center}
+.vs{font-family:var(--mo);font-size:52px;font-weight:500;letter-spacing:-0.03em}
+.vs.h{color:var(--gr)}.vs.m{color:var(--am)}.vs.l{color:var(--rd)}
+.vl{font-family:var(--mo);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--td);margin-top:2px}
+.vr{font-size:14px;color:var(--tm);margin-top:10px;font-weight:300}
+.bb{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:24px;margin-bottom:16px}
+.bbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bbt{font-family:var(--mo);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--td)}
+.bbr{font-size:12px;color:var(--td);cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:var(--r);transition:all var(--t)}
+.bbr:hover{color:var(--rd)}
+.ab{width:100%;padding:14px;border:1px dashed var(--bd);border-radius:var(--rl);background:transparent;color:var(--td);font-family:var(--mo);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all var(--t);margin-bottom:28px}
+.ab:hover{border-color:var(--tm);color:var(--tm)}
+.cr{display:flex;gap:14px;flex-wrap:wrap}
+.cg{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cs{width:44px;height:44px;border-radius:var(--r);border:1px solid var(--bd);cursor:pointer;padding:0;background:var(--sf2)}
+.cs::-webkit-color-swatch-wrapper{padding:0}.cs::-webkit-color-swatch{border:none;border-radius:7px}
+.cl{font-family:var(--mo);font-size:9px;color:var(--td);text-transform:uppercase;letter-spacing:0.06em}
+.nt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ntg{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--r);padding:6px 14px;font-size:13px;display:flex;align-items:center;gap:8px;transition:all var(--t)}
+.ntg.fv{border-color:var(--gr);background:rgba(52,211,153,0.08)}
+.ntr{cursor:pointer;color:var(--td);font-size:14px;line-height:1;transition:color var(--t);background:none;border:none}
+.ntr:hover{color:var(--rd)}
+.nts{cursor:pointer;color:var(--td);font-size:13px;background:none;border:none;transition:color var(--t)}
+.ntg.fv .nts{color:var(--gr)}
+.nar{display:flex;gap:8px;margin-top:8px}
+.nar input{flex:1}
+.ckl{list-style:none}
+.ckl li{padding:10px 0;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;font-size:14px;font-weight:300;cursor:pointer;transition:color var(--t)}
+.ckl li:last-child{border-bottom:none}
+.ckl li.ck{color:var(--td);text-decoration:line-through}
+.ckb{width:18px;height:18px;border:1px solid var(--bd);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;transition:all var(--t)}
+.ckl li.ck .ckb{background:var(--gr);border-color:var(--gr);color:var(--bg)}
+.si{margin-bottom:10px}
+.sil{font-size:11px;color:var(--td);font-family:var(--mo);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:2px}
+.siv{font-size:14px;color:var(--tx);white-space:pre-wrap;font-weight:300}
+.sie{font-size:13px;color:var(--td);font-style:italic;font-weight:300}
+.pn{display:flex;justify-content:space-between;margin-top:48px;padding-top:28px;border-top:1px solid var(--bd)}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;align-items:center;justify-content:center;padding:24px}
+.mo.a{display:flex}
+.md{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:28px;max-width:640px;width:100%;max-height:80vh;overflow-y:auto}
+.mdt{font-size:18px;font-weight:600;margin-bottom:14px}
+.mde{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--r);padding:16px;font-family:var(--mo);font-size:11px;color:var(--tm);white-space:pre-wrap;line-height:1.7;max-height:400px;overflow-y:auto}
+.mda{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="mo" id="exM"><div class="md"><div class="mdt">Export Brand Sprint</div><div class="mde" id="exC"></div><div class="mda"><button class="btn" onclick="clEx()">Close</button><button class="btn btn-p" id="cpB" onclick="cpEx()">Copy to Clipboard</button></div></div></div>
+<script>
+let S={view:'dashboard',cur:null,phase:0,sprints:[]};
+const PH=[
+{id:'validate',l:'Validate',t:'Validate',d:'Score this idea against six criteria. Be honest — killing a weak idea early is the best use of your time.'},
+{id:'brief',l:'Brief',t:'Brief',d:'Five core questions that anchor every brand decision. These replace the full client intake for rapid builds.'},
+{id:'concepts',l:'Concepts',t:'Brand Concepts',d:'Develop 2–3 named brand concepts with a thesis, design attributes, and visual implications. The creative bridge between strategy and identity.'},
+{id:'identity',l:'Identity',t:'Identity Sprint',d:'Name it, shape it, colour it. Naming exercise, logo direction, palette, typography, and hero visual — grounded in your chosen concept.'},
+{id:'product',l:'Product',t:'Product Design System',d:'Turn identity into interface. Define the component patterns, UI conventions, and design principles that make your product feel like a brand.'},
+{id:'gtm',l:'GTM',t:'Go-to-Market',d:'The assets that launch your product. Messaging hierarchy, marketing page structure, social assets, and launch plan.'},
+{id:'ship',l:'Ship',t:'Ship',d:'Review everything. Check off the launch list. Export your sprint. Go live.'}
+];
+const VC=[
+{id:'goal',t:'Goal Alignment',d:'Does it serve your core goals — health, wealth, positioning, or an existing venture?'},
+{id:'learn',t:'Learn-to-Earn',d:'Do you learn something valuable AND does it have revenue or career potential?'},
+{id:'ship',t:'Shippability',d:'Can it go from zero to live in a day or weekend?'},
+{id:'edge',t:'Unfair Advantage',d:'Does your background, network, or expertise give you an edge?'},
+{id:'comp',t:'Compounding Value',d:'Does it build skills, portfolio, or assets that make future builds easier?'},
+{id:'trend',t:'Trend Tailwind',d:'Is this moving with the market? More relevant in 2–3 years?'}
+];
+const CKL=['Idea validated','Brand brief complete','Brand concept selected','Name decided','Logo direction defined','Color palette locked','Typography selected','Product design principles set','Key UI patterns defined','Messaging hierarchy written','Marketing page built','Social/launch assets created','Product live','Added to portfolio'];
+
+const sv=()=>localStorage.setItem('bs3',JSON.stringify(S.sprints));
+const ld=()=>{const s=localStorage.getItem('bs3');if(s)S.sprints=JSON.parse(s);};
+const cr=()=>S.sprints.find(s=>s.id===S.cur);
+function up(p,v){const s=cr();if(!s)return;const k=p.split('.');let o=s.data;for(let i=0;i<k.length-1;i++){if(!o[k[i]])o[k[i]]={};o=o[k[i]];}o[k[k.length-1]]=v;s.updated=new Date().toISOString();sv();}
+function gt(p,fb=''){const s=cr();if(!s)return fb;const k=p.split('.');let o=s.data;for(const x of k){if(o==null)return fb;o=o[x];}return o!=null?o:fb;}
+function e(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function newSprint(){
+const s={id:Date.now().toString(),name:'Untitled Sprint',created:new Date().toISOString(),updated:new Date().toISOString(),
+data:{validate:{},brief:{},concepts:[],identity:{colors:{primary:'#000000',secondary:'#ffffff',accent:'#666666',bg:'#0a0a0a'},names:[]},product:{principles:[]},gtm:{},ship:{cl:{}}}};
+S.sprints.unshift(s);S.cur=s.id;S.phase=0;S.view='sprint';sv();R();}
+function openS(id){S.cur=id;S.phase=0;S.view='sprint';R();}
+function delS(id,ev){ev.stopPropagation();if(!confirm('Delete this sprint?'))return;S.sprints=S.sprints.filter(s=>s.id!==id);sv();R();}
+function goH(){S.view='dashboard';S.cur=null;R();}
+function goP(i){S.phase=i;R();}
+function nxP(){if(S.phase<PH.length-1){S.phase++;R();window.scrollTo(0,0);}}
+function pvP(){if(S.phase>0){S.phase--;R();window.scrollTo(0,0);}}
+
+function R(){document.getElementById('app').innerHTML=S.view==='dashboard'?rDash():rSprint();}
+
+function gPL(s){
+if(Object.keys(s.data.ship?.cl||{}).length>0)return'7 · Ship';
+if(s.data.gtm?.headline)return'6 · GTM';
+if(s.data.product?.principles?.length>0)return'5 · Product';
+if(s.data.identity?.name)return'4 · Identity';
+if(s.data.concepts?.length>0)return'3 · Concepts';
+if(s.data.brief?.purpose)return'2 · Brief';
+if(Object.keys(s.data.validate||{}).length>0)return'1 · Validate';
+return'Not started';}
+
+function rDash(){
+const cards=S.sprints.map(s=>{const d=new Date(s.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});const desc=s.data.brief?.purpose||'';
+return`<div class="sc" onclick="openS('${s.id}')"><button class="sc-del" onclick="delS('${s.id}',event)">×</button><div class="sc-ph">${gPL(s)}</div><div class="sc-nm">${e(s.name)}</div>${desc?`<div class="sc-ds">${e(desc)}</div>`:''}<div class="sc-dt">${d}</div></div>`;}).join('');
+return`<div class="header"><div class="header-row"><div><div class="header-label">Product Lab</div><div class="header-title">Brand Sprint</div><div class="header-sub">From insight to launch in one tool. Seven phases. Zero to live.</div></div>${S.sprints.length?'<button class="btn btn-p" onclick="newSprint()">New Sprint</button>':''}</div></div>
+${S.sprints.length===0?`<div class="es"><div class="es-m">BS</div><div class="es-t">No sprints yet</div><div class="es-d">Start your first brand sprint — from validation through brand, identity, product design, and launch.</div><button class="btn btn-p" onclick="newSprint()">Start First Sprint</button></div>`:`<div class="dg"><div class="nc" onclick="newSprint()"><div class="nc-i">+</div><div class="nc-l">New Sprint</div></div>${cards}</div>`}`;}
+
+function rSprint(){
+const s=cr();if(!s)return'';const p=S.phase;
+const steps=PH.map((_,i)=>`<div class="ps ${i===p?'a':i<p?'c':''}" onclick="goP(${i})"></div>`).join('');
+const labels=PH.map((x,i)=>`<div class="pla ${i===p?'a':''}" onclick="goP(${i})">${x.l}</div>`).join('');
+const fn=[rVal,rBrief,rConcepts,rIdent,rProd,rGTM,rShip];
+const prev=p>0?`<button class="btn" onclick="pvP()">← ${PH[p-1].l}</button>`:'<div></div>';
+const next=p<PH.length-1?`<button class="btn btn-p" onclick="nxP()">${PH[p+1].l} →</button>`:`<button class="btn btn-p" onclick="doEx()">Export Sprint</button>`;
+return`<div class="sh"><button class="sb" onclick="goH()">← All Sprints</button><button class="btn btn-sm" onclick="doEx()">Export</button></div>
+<div class="pb">${steps}</div><div class="pl">${labels}</div>
+<div class="ph a"><div class="phh"><div class="phn">Phase ${p+1} of 7</div><div class="pht">${PH[p].t}</div><div class="phd">${PH[p].d}</div></div>${fn[p]()}</div>
+<div class="pn">${prev}${next}</div>`;}
+
+// PHASE 1: VALIDATE
+function rVal(){
+const cards=VC.map(c=>{const v=gt(`validate.${c.id}`,null);
+const opts=['Low','Med','High'].map((l,i)=>`<button class="sop ${v===i?'s':''}" onclick="sScore('${c.id}',${i})">${l}</button>`).join('');
+return`<div class="skc"><div class="skc-t">${c.t}</div><div class="skc-d">${c.d}</div><div class="so">${opts}</div></div>`;}).join('');
+const scores=VC.map(c=>gt(`validate.${c.id}`,null)).filter(v=>v!==null);
+const total=scores.reduce((a,b)=>a+b,0);const max=VC.length*2;const pct=scores.length?Math.round((total/max)*100):null;
+let cls='',rec='';
+if(pct!==null){if(pct>=70){cls='h';rec='Strong signal. Worth building.';}else if(pct>=40){cls='m';rec='Mixed signals. Scope down or pivot.';}else{cls='l';rec='Weak signal. Probably not worth the time right now.';}}
+return`<div class="f"><div class="fl">Sprint Name</div><div class="fh">What are you calling this idea?</div><input class="fi" type="text" value="${e(cr().name)}" oninput="cr().name=this.value;sv()" placeholder="e.g. AI Habit Tracker"></div>
+<div class="f"><div class="fl">Idea Description</div><div class="fh">One paragraph. What is this and why might it matter?</div><textarea class="fi" oninput="up('validate.desc',this.value)" placeholder="Describe the idea...">${e(gt('validate.desc'))}</textarea></div>
+<div class="fl" style="margin-bottom:14px">Score each criterion</div><div class="sg">${cards}</div>
+${pct!==null?`<div class="vv"><div class="vs ${cls}">${pct}%</div><div class="vl">Validation Score</div><div class="vr">${rec}</div></div>`:''}`;}
+function sScore(c,v){up(`validate.${c}`,v);R();}
+
+// PHASE 2: BRIEF
+function rBrief(){
+const fs=[
+{k:'audience',l:'Who is this for?',h:'Be specific about their situation, not just demographics.',p:'e.g. First-time founders who can design but can\'t code...'},
+{k:'problem',l:'What problem does it solve?',h:'What pain or gap does this address? Why now?',p:'e.g. They waste weeks on MVPs that should take a day...'},
+{k:'diff',l:'What makes it different?',h:'Why this and not the other thing? What\'s the unique angle?',p:'e.g. Built by a designer who ships...'},
+{k:'feeling',l:'What should it feel like?',h:'What emotion or impression should someone walk away with?',p:'e.g. Confident. Clean and sharp, not overwhelming.'},
+{k:'purpose',l:'One-line purpose',h:'A single sentence that captures why this exists.',p:'e.g. Make it easy for designers to ship real products.'}];
+return fs.map(f=>`<div class="f"><div class="fl">${f.l}</div><div class="fh">${f.h}</div><textarea class="fi" oninput="up('brief.${f.k}',this.value)" placeholder="${f.p}">${e(gt(`brief.${f.k}`))}</textarea></div>`).join('');}
+
+// PHASE 3: CONCEPTS
+function rConcepts(){
+const cs=gt('concepts',[]);
+const blocks=cs.map((c,i)=>`<div class="bb"><div class="bbh"><div class="bbt">Concept ${i+1}</div><button class="bbr" onclick="rmC(${i})">Remove</button></div>
+<div class="f"><div class="fl">Concept Name</div><div class="fh">Short, evocative. e.g. "Quiet Confidence" or "Playfully Surreal"</div><input class="fi" type="text" value="${e(c.name||'')}" oninput="upC(${i},'name',this.value)" placeholder="e.g. Modern Stewardship"></div>
+<div class="f"><div class="fl">Thesis</div><div class="fh">What point of view does this represent?</div><textarea class="fi" oninput="upC(${i},'thesis',this.value)" placeholder="The creative direction...">${e(c.thesis||'')}</textarea></div>
+<div class="f"><div class="fl">Design Attributes + Implications</div><div class="fh">2–3 compound attributes with implications. e.g. "Cheerfully Inspiring — mixed media, unexpected colors"</div><textarea class="fi" oninput="upC(${i},'attrs',this.value)" placeholder="Attributes and implications...">${e(c.attrs||'')}</textarea></div>
+<div class="fr"><div class="f"><div class="fl">Color Direction</div><input class="fi" type="text" value="${e(c.color||'')}" oninput="upC(${i},'color',this.value)" placeholder="e.g. Deep greens, warm gold"></div>
+<div class="f"><div class="fl">Typography Direction</div><input class="fi" type="text" value="${e(c.type||'')}" oninput="upC(${i},'type',this.value)" placeholder="e.g. Bold geometric + mono"></div></div>
+<div class="fr"><div class="f"><div class="fl">Imagery</div><input class="fi" type="text" value="${e(c.img||'')}" oninput="upC(${i},'img',this.value)" placeholder="e.g. B&W documentary"></div>
+<div class="f"><div class="fl">Tone of Voice</div><input class="fi" type="text" value="${e(c.tone||'')}" oninput="upC(${i},'tone',this.value)" placeholder="e.g. Direct, warm"></div></div></div>`).join('');
+return`${blocks}${cs.length<4?'<button class="ab" onclick="addC()">+ Add Concept</button>':''}`;}
+function addC(){const c=gt('concepts',[]);c.push({name:'',thesis:'',attrs:'',color:'',type:'',img:'',tone:''});up('concepts',c);R();}
+function rmC(i){const c=gt('concepts',[]);c.splice(i,1);up('concepts',c);R();}
+function upC(i,k,v){const c=gt('concepts',[]);if(c[i])c[i][k]=v;up('concepts',c);}
+
+// PHASE 4: IDENTITY
+function rIdent(){
+const cols=gt('identity.colors',{primary:'#000000',secondary:'#ffffff',accent:'#666666',bg:'#0a0a0a'});
+const ns=gt('identity.names',[]);
+const tags=ns.map((n,i)=>`<div class="ntg ${n.fav?'fv':''}"><button class="nts" onclick="tFav(${i})">${n.fav?'★':'☆'}</button><span>${e(n.text)}</span><button class="ntr" onclick="rmN(${i})">×</button></div>`).join('');
+return`
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Naming Exercise</div>
+<div class="f"><div class="fl">Naming Criteria</div><div class="fh">What qualities should the name have? Memorability, domain availability, cultural connotations, length.</div><textarea class="fi" oninput="up('identity.nameCrit',this.value)" placeholder="e.g. Short, globally neutral, available .com...">${e(gt('identity.nameCrit',''))}</textarea></div>
+<div class="f"><div class="fl">Name Candidates</div><div class="fh">Add candidates, star favorites. Quantity first, quality later.</div>
+<div class="nar"><input class="fi" type="text" id="nI" placeholder="Type a name and press Enter" onkeydown="if(event.key==='Enter')addN()"><button class="btn btn-sm" onclick="addN()">Add</button></div>
+<div class="nt">${tags}</div></div>
+<div class="f"><div class="fl">Naming Notes</div><div class="fh">Themes, word roots, associations.</div><textarea class="fi" oninput="up('identity.nameNotes',this.value)" placeholder="e.g. Exploring Greek roots, nature metaphors...">${e(gt('identity.nameNotes',''))}</textarea></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Final Name</div><div class="f" style="margin-bottom:0"><input class="fi" type="text" value="${e(gt('identity.name',''))}" oninput="up('identity.name',this.value)" placeholder="The name you're shipping with" style="font-size:18px;font-weight:600"></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Logo Direction</div><div class="f" style="margin-bottom:0"><div class="fh">Describe the logo concept. Form, references, connection to brand concept.</div><textarea class="fi" oninput="up('identity.logo',this.value)" placeholder="e.g. Bold wordmark with geometric icon...">${e(gt('identity.logo',''))}</textarea></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Color Palette</div><div class="fh" style="margin-bottom:14px">Core colors for UI, marketing, and brand.</div>
+<div class="cr">${Object.entries(cols).map(([k,v])=>`<div class="cg"><input type="color" class="cs" value="${v}" onchange="upCol('${k}',this.value)"><span class="cl">${k}</span></div>`).join('')}</div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Typography</div>
+<div class="fr"><div class="f" style="margin-bottom:0"><div class="fl">Display / Headings</div><input class="fi" type="text" value="${e(gt('identity.tDisp',''))}" oninput="up('identity.tDisp',this.value)" placeholder="e.g. Outfit, 800"></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Body / UI</div><input class="fi" type="text" value="${e(gt('identity.tBody',''))}" oninput="up('identity.tBody',this.value)" placeholder="e.g. Outfit, 300"></div></div>
+<div class="fr" style="margin-top:14px"><div class="f" style="margin-bottom:0"><div class="fl">Mono / Code</div><input class="fi" type="text" value="${e(gt('identity.tMono',''))}" oninput="up('identity.tMono',this.value)" placeholder="e.g. JetBrains Mono"></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Type Notes</div><input class="fi" type="text" value="${e(gt('identity.tNotes',''))}" oninput="up('identity.tNotes',this.value)" placeholder="e.g. Keep geometric"></div></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Hero Visual</div><div class="f" style="margin-bottom:0"><div class="fh">The first thing someone sees. What does it show, say, feel like?</div><textarea class="fi" oninput="up('identity.hero',this.value)" placeholder="e.g. Dark bg, bold headline, product screenshot, CTA...">${e(gt('identity.hero',''))}</textarea></div></div>`;}
+function addN(){const inp=document.getElementById('nI');const v=inp.value.trim();if(!v)return;const n=gt('identity.names',[]);n.push({text:v,fav:false});up('identity.names',n);inp.value='';R();}
+function rmN(i){const n=gt('identity.names',[]);n.splice(i,1);up('identity.names',n);R();}
+function tFav(i){const n=gt('identity.names',[]);if(n[i])n[i].fav=!n[i].fav;up('identity.names',n);R();}
+function upCol(k,v){const c=gt('identity.colors',{});c[k]=v;up('identity.colors',c);}
+
+// PHASE 5: PRODUCT DESIGN SYSTEM
+function rProd(){
+const ps=gt('product.principles',[]);
+const pB=ps.map((p,i)=>`<div class="bb"><div class="bbh"><div class="bbt">Principle ${i+1}</div><button class="bbr" onclick="rmPr(${i})">Remove</button></div>
+<div class="f"><div class="fl">Principle Name</div><div class="fh">A compound attribute — brand guidance AND product guidance.</div><input class="fi" type="text" value="${e(p.name||'')}" oninput="upPr(${i},'name',this.value)" placeholder="e.g. Comfortably Structured"></div>
+<div class="f" style="margin-bottom:0"><div class="fl">What It Means for the Product</div><div class="fh">How does this translate to UI, interactions, UX decisions?</div><textarea class="fi" oninput="upPr(${i},'meaning',this.value)" placeholder="e.g. Guided flows, gentle nudges, creative constraints...">${e(p.meaning||'')}</textarea></div></div>`).join('');
+return`<div class="f"><div class="fl">Design System Philosophy</div><div class="fh">How should the brand identity translate to product experience? What should using this feel like?</div><textarea class="fi" oninput="up('product.philosophy',this.value)" placeholder="e.g. Every interaction should feel intentional...">${e(gt('product.philosophy',''))}</textarea></div>
+${pB}${ps.length<6?'<button class="ab" onclick="addPr()">+ Add Design Principle</button>':''}
+<div class="bb"><div class="bbt" style="margin-bottom:16px">UI Patterns & Components</div>
+<div class="f"><div class="fl">Key Patterns</div><div class="fh">Core UI patterns: navigation, cards, forms, buttons, spacing, dark/light mode.</div><textarea class="fi" oninput="up('product.patterns',this.value)" placeholder="e.g. Minimal nav, card-based, dark default...">${e(gt('product.patterns',''))}</textarea></div>
+<div class="f"><div class="fl">Illustration / Icon Direction</div><div class="fh">Line icons, filled, custom illustrations, geometric shapes?</div><textarea class="fi" oninput="up('product.icons',this.value)" placeholder="e.g. Simple line icons, 1.5px stroke...">${e(gt('product.icons',''))}</textarea></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Motion & Interaction</div><div class="fh">Animation style, transitions, micro-interactions.</div><textarea class="fi" oninput="up('product.motion',this.value)" placeholder="e.g. Subtle fade-in, 200ms ease...">${e(gt('product.motion',''))}</textarea></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Constraints</div><div class="fr">
+<div class="f" style="margin-bottom:0"><div class="fl">Accessibility</div><textarea class="fi" oninput="up('product.a11y',this.value)" placeholder="Contrast, font sizes, screen reader...">${e(gt('product.a11y',''))}</textarea></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Technical</div><textarea class="fi" oninput="up('product.tech',this.value)" placeholder="Single-file HTML, static hosting...">${e(gt('product.tech',''))}</textarea></div></div></div>`;}
+function addPr(){const p=gt('product.principles',[]);p.push({name:'',meaning:''});up('product.principles',p);R();}
+function rmPr(i){const p=gt('product.principles',[]);p.splice(i,1);up('product.principles',p);R();}
+function upPr(i,k,v){const p=gt('product.principles',[]);if(p[i])p[i][k]=v;up('product.principles',p);}
+
+// PHASE 6: GO-TO-MARKET
+function rGTM(){return`
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Messaging Hierarchy</div>
+<div class="f"><div class="fl">Headline</div><div class="fh">The one line that stops someone scrolling.</div><input class="fi" type="text" value="${e(gt('gtm.headline',''))}" oninput="up('gtm.headline',this.value)" placeholder="e.g. Ship your brand in a day." style="font-size:18px;font-weight:600"></div>
+<div class="f"><div class="fl">Subhead</div><div class="fh">Supporting context. What does it do and for whom?</div><input class="fi" type="text" value="${e(gt('gtm.subhead',''))}" oninput="up('gtm.subhead',this.value)" placeholder="e.g. A framework for building product brands..."></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Value Propositions</div><div class="fh">3–4 key benefits. Each is a potential section on the marketing page.</div><textarea class="fi" oninput="up('gtm.vp',this.value)" placeholder="1. Validate before you build\n2. Brand strategy in hours\n3. Ship with confidence">${e(gt('gtm.vp',''))}</textarea></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Marketing Page Structure</div>
+<div class="f"><div class="fl">Page Sections</div><div class="fh">Outline sections in order.</div><textarea class="fi" oninput="up('gtm.sections',this.value)" placeholder="1. Hero\n2. Problem\n3. How it works\n4. Features\n5. Social proof\n6. CTA">${e(gt('gtm.sections',''))}</textarea></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Primary CTA</div><div class="fh">What action do you want visitors to take?</div><input class="fi" type="text" value="${e(gt('gtm.cta',''))}" oninput="up('gtm.cta',this.value)" placeholder="e.g. Start your sprint →"></div></div>
+<div class="bb"><div class="bbt" style="margin-bottom:16px">Launch Assets & Channels</div>
+<div class="f"><div class="fl">Required Assets</div><div class="fh">OG image, social posts, screenshots, Product Hunt graphics?</div><textarea class="fi" oninput="up('gtm.assets',this.value)" placeholder="- OG image (1200x630)\n- Twitter announcement\n- Product Hunt thumbnail">${e(gt('gtm.assets',''))}</textarea></div>
+<div class="f"><div class="fl">Launch Channels</div><div class="fh">Where will you announce?</div><textarea class="fi" oninput="up('gtm.channels',this.value)" placeholder="Twitter/X, LinkedIn, Product Hunt...">${e(gt('gtm.channels',''))}</textarea></div>
+<div class="f" style="margin-bottom:0"><div class="fl">Launch Copy</div><div class="fh">Draft your announcement. Keep it punchy.</div><textarea class="fi" style="min-height:120px" oninput="up('gtm.copy',this.value)" placeholder="Draft your tweet or LinkedIn post...">${e(gt('gtm.copy',''))}</textarea></div></div>`;}
+
+// PHASE 7: SHIP
+function rShip(){
+const s=cr();const cl=gt('ship.cl',{});
+const ch=CKL.map((item,i)=>`<li class="${cl[i]?'ck':''}" onclick="tCk(${i})"><div class="ckb">${cl[i]?'✓':''}</div>${item}</li>`).join('');
+const done=Object.values(cl).filter(Boolean).length;const pct=Math.round((done/CKL.length)*100);
+const b=s.data.brief||{};const id=s.data.identity||{};const cs=s.data.concepts||[];const pr=s.data.product||{};const g=s.data.gtm||{};
+const favs=(id.names||[]).filter(n=>n.fav).map(n=>n.text).join(', ');
+return`
+<div class="bb"><div class="bbt" style="margin-bottom:14px">Summary</div>
+${sI('Purpose',b.purpose)}${sI('Audience',b.audience)}${sI('Differentiator',b.diff)}${sI('Name',id.name)}${favs?sI('Shortlisted',favs):''}${sI('Headline',g.headline)}${sI('CTA',g.cta)}</div>
+${cs.length?`<div class="bb"><div class="bbt" style="margin-bottom:14px">Brand Concepts</div>${cs.map((c,i)=>`<div style="margin-bottom:14px;padding-bottom:14px;${i<cs.length-1?'border-bottom:1px solid var(--bd)':''}"><div style="font-weight:600;margin-bottom:3px">${e(c.name||'Concept '+(i+1))}</div><div style="font-size:13px;color:var(--tm);font-weight:300">${e(c.thesis||'')}</div></div>`).join('')}</div>`:''}
+${pr.principles?.length?`<div class="bb"><div class="bbt" style="margin-bottom:14px">Design Principles</div>${pr.principles.map(p=>`<div style="margin-bottom:10px"><span style="font-weight:500">${e(p.name)}</span> <span style="color:var(--tm);font-weight:300">— ${e(p.meaning)}</span></div>`).join('')}</div>`:''}
+<div class="bb"><div class="bbh"><div class="bbt">Launch Checklist</div><div style="font-family:var(--mo);font-size:11px;color:var(--td)">${done}/${CKL.length} · ${pct}%</div></div><ul class="ckl">${ch}</ul></div>`;}
+function sI(l,v){return`<div class="si"><div class="sil">${l}</div>${v?`<div class="siv">${e(v)}</div>`:'<div class="sie">—</div>'}</div>`;}
+function tCk(i){const c=gt('ship.cl',{});c[i]=!c[i];up('ship.cl',c);R();}
+
+// EXPORT
+function doEx(){
+const s=cr();if(!s)return;const d=s.data;const b=d.brief||{};const c=d.concepts||[];const id=d.identity||{};const pr=d.product||{};const g=d.gtm||{};
+let o=`BRAND SPRINT: ${s.name}\n${'═'.repeat(50)}\n\n`;
+o+=`BRIEF\n${'─'.repeat(30)}\nPurpose: ${b.purpose||'—'}\nAudience: ${b.audience||'—'}\nProblem: ${b.problem||'—'}\nDifferentiator: ${b.diff||'—'}\nFeeling: ${b.feeling||'—'}\n\n`;
+if(c.length){o+=`BRAND CONCEPTS\n${'─'.repeat(30)}\n`;c.forEach((x,i)=>{o+=`\n[${i+1}] ${x.name||'Untitled'}\nThesis: ${x.thesis||'—'}\nAttributes: ${x.attrs||'—'}\nColor: ${x.color||'—'} | Type: ${x.type||'—'} | Imagery: ${x.img||'—'} | Tone: ${x.tone||'—'}\n`;});o+='\n';}
+o+=`IDENTITY\n${'─'.repeat(30)}\nName: ${id.name||'—'}\nLogo: ${id.logo||'—'}\nColors: ${id.colors?Object.entries(id.colors).map(([k,v])=>`${k}:${v}`).join(' '):'—'}\nDisplay: ${id.tDisp||'—'} | Body: ${id.tBody||'—'} | Mono: ${id.tMono||'—'}\n`;
+const fv=(id.names||[]).filter(n=>n.fav).map(n=>n.text);if(fv.length)o+=`Shortlisted: ${fv.join(', ')}\n`;
+o+=`Hero: ${id.hero||'—'}\n\n`;
+if(pr.philosophy||pr.principles?.length){o+=`PRODUCT DESIGN\n${'─'.repeat(30)}\nPhilosophy: ${pr.philosophy||'—'}\n`;(pr.principles||[]).forEach(p=>{o+=`• ${p.name||'—'} → ${p.meaning||'—'}\n`;});o+=`Patterns: ${pr.patterns||'—'}\nIcons: ${pr.icons||'—'}\nMotion: ${pr.motion||'—'}\n\n`;}
+if(g.headline){o+=`GO-TO-MARKET\n${'─'.repeat(30)}\nHeadline: ${g.headline||'—'}\nSubhead: ${g.subhead||'—'}\nCTA: ${g.cta||'—'}\nValue Props: ${g.vp||'—'}\nChannels: ${g.channels||'—'}\nLaunch Copy:\n${g.copy||'—'}\n`;}
+document.getElementById('exC').textContent=o;document.getElementById('exM').classList.add('a');}
+function clEx(){document.getElementById('exM').classList.remove('a');}
+function cpEx(){navigator.clipboard.writeText(document.getElementById('exC').textContent).then(()=>{const b=document.getElementById('cpB');b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy to Clipboard';},1500);});}
+
+ld();R();
+document.getElementById('exM').addEventListener('click',function(ev){if(ev.target===this)clEx();});
+</script>
+</body>
+</html>
